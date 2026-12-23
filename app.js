@@ -16,7 +16,7 @@ let topic = "", tool = "", q = "";
 const ig = `<a class="btn hot" href="${esc(LINKS.instagram)}">Instagram-ൽ follow ചെയ്യൂ</a>`;
 $("heroActs").innerHTML = ig + `<a class="btn line" href="#videos">വീഡിയോകൾ കാണാം</a>`;
 $("footActs").innerHTML = ig + `<a class="btn line" href="${esc(LINKS.youtube)}">YouTube</a>`;
-$("mail").innerHTML = `<a class="btn hot" href="mailto:${esc(LINKS.email)}">Email അയക്കാം</a><span>${esc(LINKS.email)}</span>`;
+$("mail").innerHTML = `<a href="mailto:${esc(LINKS.email)}">${esc(LINKS.email)}</a><button class="btn copy" data-mail>Email copy ചെയ്യൂ</button>`;
 
 /* filters */
 $("topics").innerHTML = Object.entries(TOPICS).map(([k, n]) =>
@@ -49,16 +49,16 @@ $("q").addEventListener("input", e => { q = e.target.value; all = false; draw();
 
 /* prompts and guides */
 $("plist").innerHTML = PROMPTS.map(p => `<details id="p-${p.id}" name="prompt"><summary class="name"><span>${nb(p.name)}</span></summary>
-  <div class="pbody"><pre>${esc(p.text)}</pre><aside><button class="btn copy" data-copy="${p.id}">Prompt copy ചെയ്യൂ</button><a class="wa" href="${wa(p.name + " (PromptMallu prompt)", "#p-" + p.id)}">WhatsApp-ൽ അയക്കാം</a><span>${nb(p.use)}</span></aside></div></details>`).join("");
+  <div class="pbody"><pre>${esc(p.text)}</pre><aside><button class="btn copy" data-copy="${p.id}">Prompt copy ചെയ്യൂ</button><a class="wa" href="${wa(p.name + " (PromptMallu prompt)", "#p-" + p.id)}">WhatsApp-ൽ അയക്കാം</a>${p.guide ? `<a href="${p.guide}">പൂർണ്ണമായ guide</a>` : ``}<span>${nb(p.use)}</span></aside></div></details>`).join("");
 $("plist").firstElementChild.open = true;
-$("glist").innerHTML = GUIDES.map(g => `<a class="guide t-${g.topic}" href="${g.link}"><div><h3>${nb(g.title)}</h3><p>${nb(g.learn)}</p><b>Guide വായിക്കാം</b></div>${pic(g.pose)}</a>`).join("");
+$("glist").innerHTML = GUIDES.map(g => `<a class="guide t-${g.topic}" href="${g.link}"><div><h3>${nb(g.title)}</h3><p>${nb(g.learn)}</p><b>${g.pages ? `PDF തുറക്കാം` : `Guide വായിക്കാം`}</b>${g.pages ? `<small>${g.pages} pages</small>` : ``}</div>${pic(g.pose)}</a>`).join("");
 
 let tt;
 function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 2200); }
-async function copy(text) {
+async function copy(text, done = "Copy ആയി. ഇനി AI-യിൽ paste ചെയ്യൂ.") {
   try { await navigator.clipboard.writeText(text); }
   catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); if (!ok) return toast("Copy ആയില്ല. Text select ചെയ്ത് copy ചെയ്യൂ."); }
-  toast("Copy ആയി. ഇനി AI-യിൽ paste ചെയ്യൂ.");
+  toast(done);
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -67,6 +67,7 @@ document.addEventListener("click", e => {
   else if (d.t) { all = false; topic = topic === d.t ? "" : d.t; draw(); }
   else if (d.tool) { all = false; tool = tool === d.tool ? "" : d.tool; draw(); }
   else if ("clear" in d) { topic = tool = q = $("q").value = ""; draw(); }
+  else if ("mail" in d) copy(LINKS.email, "Email copy ആയി.");
   else if (d.copy) copy(PROMPTS.find(p => p.id === d.copy).text);
   else if (d.open) { const el = $("p-" + d.open); document.querySelectorAll("#plist details").forEach(x => x.open = x === el); el.scrollIntoView(); el.querySelector("summary").focus({ preventScroll: true }); }
 });
@@ -106,4 +107,11 @@ function openHash() {
 }
 openHash(); addEventListener("hashchange", openHash);
 
-for (const el of document.querySelectorAll("h2,h3,.lead,.say p,.who p,footer small")) for (const n of [...el.childNodes]) if (n.nodeType === 3 && n.data.includes("-")) { const s = document.createElement("span"); s.innerHTML = nb(n.data); n.replaceWith(s); }
+for (const el of document.querySelectorAll("h2,h3,dt,dd,.lead,.say p,.lines p,.work p,footer small")) for (const n of [...el.childNodes]) if (n.nodeType === 3 && n.data.includes("-")) { const s = document.createElement("span"); s.innerHTML = nb(n.data); n.replaceWith(s); }
+
+/* menu-ൽ ഇപ്പോൾ കാണുന്ന ഭാഗം അടയാളപ്പെടുത്താൻ */
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  const l = document.querySelector(`.nav a[href="#${e.target.id}"]`);
+  if (e.isIntersecting) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+}), { rootMargin: "-45% 0px -54% 0px" });
+document.querySelectorAll("section[id]").forEach(x => spy.observe(x));

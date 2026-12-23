@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://promptmallu.github.io/sitemap.xml

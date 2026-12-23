@@ -21,8 +21,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="hero">
-  <nav class="nav" aria-label="പ്രധാന menu"><a href="#videos">വീഡിയോകൾ</a><a href="#prompts">Prompts</a><a href="#guides">Guides</a><a href="#about">ഞങ്ങൾ</a></nav>
+<nav class="nav" aria-label="Main menu"><div>
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34"><span>PromptMallu</span></a>
+  <a href="#videos">Videos</a><a href="#prompts">Prompts</a><a href="#guides">Guides</a><a href="#about">About</a>
+</div></nav>
+<div class="hero" id="top">
   <div class="stage">
     <div class="say">
       <h1>AI കൊണ്ട് എന്തൊക്കെ ചെയ്യാം? മലയാളത്തിൽ കാണിച്ചുതരാം.</h1>
@@ -60,16 +63,27 @@
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
-  <div class="who">
-    <h2>മലയാളത്തിൽ, ചിരിച്ചുകൊണ്ട് AI പഠിക്കാം</h2>
-    <p>AI വാർത്ത വായിച്ചുകേൾപ്പിക്കുന്ന ചാനലല്ല PromptMallu. AI കൊണ്ട് സാധാരണക്കാർക്ക് ശരിക്കും എന്ത് ചെയ്യാം എന്ന് ചെയ്തുകാണിക്കും. പഠിക്കുന്നവർക്കും ജോലി ചെയ്യുന്നവർക്കും ചെറിയ ബിസിനസ് നടത്തുന്നവർക്കും വേണ്ടി.</p>
-    <h3>ഒരുമിച്ച് എന്തെങ്കിലും ചെയ്യണോ?</h3>
-    <p>Brand collaboration-നും വീഡിയോ ആശയങ്ങൾക്കും എഴുതൂ.</p>
-    <div class="mail" id="mail"></div>
+  <h2>PromptMallu എന്താണ്? ഇവർ പറയും.</h2>
+  <div class="talk">
+    <figure><img src="assets/claude_deadpan.webp" alt="" loading="lazy"><figcaption><b>Claude</b>മേശപ്പുറത്തെ AI. ശാന്തം, പക്ഷേ വിട്ടുകൊടുക്കില്ല.</figcaption></figure>
+    <div class="lines">
+      <p class="sj"><b>Sanju</b>ഈ PromptMallu എന്താണ് സംഭവം? ഒറ്റ വരിയിൽ പറ.</p>
+      <p class="cl"><b>Claude</b>AI കൊണ്ട് സാധാരണക്കാർക്ക് എന്തൊക്കെ ചെയ്യാം എന്ന് മലയാളത്തിൽ ചെയ്തുകാണിക്കുന്ന ചാനൽ.</p>
+      <p class="sj"><b>Sanju</b>Coding അറിയാത്ത എനിക്കും പറ്റുമോ?</p>
+      <p class="cl"><b>Claude</b>നിന്നെ കണ്ടിട്ടാണ് തുടങ്ങിയത്. നിനക്ക് മനസ്സിലായാൽ എല്ലാവർക്കും മനസ്സിലാകും.</p>
+    </div>
+    <figure><img src="assets/sanju_worried.webp" alt="" loading="lazy"><figcaption><b>Sanju</b>നമ്മളിൽ ഒരാൾ. എല്ലാം പെട്ടെന്ന് വേണം, പകുതിയേ കേൾക്കൂ.</figcaption></figure>
   </div>
-  <div class="cast">
-    <figure><img src="assets/sanju_happy.webp" alt="" loading="lazy"><figcaption><b>Sanju</b>നമ്മളിൽ ഒരാൾ. എല്ലാം പെട്ടെന്ന് വേണം, പകുതിയേ കേൾക്കൂ.</figcaption></figure>
-    <figure><img src="assets/claude_deadpan.webp" alt="" loading="lazy"><figcaption><b>Claude</b>മേശപ്പുറത്തെ AI. ശാന്തമായി പറയും, പക്ഷേ വിട്ടുകൊടുക്കില്ല.</figcaption></figure>
+  <h3>ഈ ചാനലും AI കൊണ്ടാണ് ഉണ്ടാക്കുന്നത്</h3>
+  <dl>
+    <div><dt>കഥയും script-ഉം</dt><dd>Claude-നോട് സംസാരിച്ച് എഴുതുന്നു, തിരുത്തുന്നു, വീണ്ടും തിരുത്തുന്നു.</dd></div>
+    <div><dt>3D രൂപം</dt><dd>Blender എന്ന free software-ൽ. Code എഴുതിയത് Claude.</dd></div>
+    <div><dt>ശബ്ദം</dt><dd>ElevenLabs-ൽ ഉണ്ടാക്കിയ മലയാളം AI ശബ്ദങ്ങൾ.</dd></div>
+    <div><dt>തീരുമാനം</dt><dd>എന്ത് പറയണം, പറയുന്നത് ശരിയാണോ എന്ന് നോക്കുന്നത് മനുഷ്യൻ തന്നെ.</dd></div>
+  </dl>
+  <div class="work">
+    <div><h3>ഒരുമിച്ച് എന്തെങ്കിലും ചെയ്യണോ?</h3><p>Brand collaboration-നും വീഡിയോ ആശയങ്ങൾക്കും എഴുതൂ.</p></div>
+    <div class="mail" id="mail"></div>
   </div>
 </div></section>
 </main>
