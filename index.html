@@ -17,14 +17,28 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0f14">
 <link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://promptmallu.github.io/#org", "name": "PromptMallu", "url": "https://promptmallu.github.io/", "logo": "https://promptmallu.github.io/assets/apple-touch-icon.png", "email": "promptmallu@gmail.com", "sameAs": ["https://www.instagram.com/promptmallu/", "https://www.youtube.com/@PromptMallu"]}, {"@type": "WebSite", "url": "https://promptmallu.github.io/", "name": "PromptMallu", "inLanguage": "ml", "publisher": {"@id": "https://promptmallu.github.io/#org"}}]}</script>
 <link rel="preload" href="assets/fonts/anek-malayalam-malayalam-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script>
+/* തുടക്കത്തിലെ ഇരുട്ട്: ഒരു സന്ദർശനത്തിൽ ഒരിക്കൽ മാത്രം */
+(function (r) {
+  var m = null, seen = null;
+  try { m = localStorage.getItem("pm-motion"); seen = sessionStorage.getItem("pm-seen"); sessionStorage.setItem("pm-seen", "1"); } catch (e) {}
+  if (m === "off" || (m !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) r.classList.add("calm");
+  else if (!seen && !location.hash) { r.classList.add("night", "boot"); setTimeout(function () { if (!r.classList.contains("waking") && !window.pmStarted) r.classList.remove("night", "boot"); }, 4000); }
+})(document.documentElement);
+</script>
 </head>
 <body>
+<a class="skip" href="#videos">നേരെ വീഡിയോകളിലേക്ക്</a>
 <nav class="nav" aria-label="Main menu"><div>
-  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34"><span>PromptMallu</span></a>
-  <a href="#videos">Videos</a><a href="#prompts">Prompts</a><a href="#guides">Guides</a><a href="#about">About</a>
+  <a class="brand" href="#top" aria-label="PromptMallu, തുടക്കത്തിലേക്ക്"><img src="assets/icon.png" alt="" width="34" height="34"><span>PromptMallu</span></a>
+  <a href="#videos">Videos</a><a href="#prompts">Prompts</a><a href="#guides">Guides</a><a href="#about">About</a><a class="nav-ig" id="navIg" aria-label="Instagram-ൽ PromptMallu"></a>
 </div></nav>
+<main>
 <div class="hero" id="top">
   <div class="stage">
     <div class="say">
@@ -33,44 +47,45 @@
       <div class="acts" id="heroActs"></div>
     </div>
     <div class="scene" id="scene">
-      <picture><source media="(max-width:900px)" srcset="assets/hero-tall.webp"><img src="assets/hero-wide.webp" alt="PromptMallu-വിന്റെ Sanju laptop-ന് മുന്നിൽ, മേശപ്പുറത്ത് Claude എന്ന ഓറഞ്ച് robot"></picture>
-      <button class="eyes" id="eyes" aria-label="Claude-നെ തൊട്ടുനോക്കൂ"></button>
+      <picture><source media="(max-width:900px)" srcset="assets/hero-tall.webp"><img src="assets/hero-wide.webp" width="1920" height="1080" fetchpriority="high" alt="PromptMallu-വിന്റെ Sanju laptop-ന് മുന്നിൽ, മേശപ്പുറത്ത് ബിട്ടു എന്ന ഓറഞ്ച് robot"></picture>
+      <span class="eyes" id="eyes"></span>
       <div class="bubble" id="bubble" aria-live="polite"></div>
     </div>
   </div>
 </div>
 
-<main>
 <section id="videos"><div class="wrap">
   <h2>നിങ്ങൾക്ക് എന്തിനാണ് AI വേണ്ടത്?</h2>
   <p class="lead">ഒരു വിഷയം തിരഞ്ഞെടുക്കൂ. അതിനുള്ള വീഡിയോകൾ താഴെ വരും.</p>
   <div class="topics" id="topics"></div>
-  <div class="bar"><div id="tools" style="display:contents"></div><input id="q" type="search" placeholder="തിരയൂ: WhatsApp, salary, website..." aria-label="വീഡിയോകളിൽ തിരയൂ"></div>
+  <div class="bar"><div class="chips" id="tools" role="group" aria-label="AI tool അനുസരിച്ച് തിരഞ്ഞെടുക്കാൻ"></div><input id="q" type="search" placeholder="തിരയൂ: WhatsApp, salary, website..." aria-label="വീഡിയോകളിൽ തിരയൂ"></div>
+  <p class="count" id="count" role="status"></p>
   <div class="grid" id="grid"></div>
-  <button class="btn more" id="more"></button>
+  <div class="after"><button class="btn more" id="more"></button><a class="btn igline" id="igAll"></a></div>
 </div></section>
 
 <section class="prompts" id="prompts"><div class="wrap">
-  <h2>Copy ചെയ്യാം, ഉടനെ ഉപയോഗിക്കാം</h2>
-  <p class="lead">വീഡിയോകളിൽ പറഞ്ഞ prompts. [ ] ഉള്ളിടത്ത് നിങ്ങളുടെ വിവരങ്ങൾ മാത്രം മാറ്റുക.</p>
+  <h2>Copy ചെയ്യാവുന്ന prompts</h2>
+  <p class="lead">AI-യോട് പറയേണ്ട വാചകങ്ങളാണ് prompts. Copy ചെയ്ത് AI-യിൽ paste ചെയ്താൽ മതി. [ ] ഉള്ളിടത്ത് നിങ്ങളുടെ വിവരങ്ങൾ ചേർക്കുക.</p>
   <div class="plist" id="plist"></div>
 </div></section>
 
 <section id="guides"><div class="wrap">
   <h2>Step by step guides</h2>
-  <p class="lead">വീഡിയോയിൽ ഒതുങ്ങാത്തത് ഇവിടെ വിശദമായി.</p>
+  <p class="lead">വീഡിയോയിൽ ഒതുങ്ങാത്തത് ഇവിടെ വിശദമായി. എല്ലാം free, email കൊടുക്കേണ്ട.</p>
   <div class="glist" id="glist"></div>
+  <div class="after"><button class="btn more" id="gmore"></button></div>
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
   <h2>PromptMallu എന്താണ്? ഇവർ പറയും.</h2>
   <div class="talk">
-    <figure><img src="assets/claude_deadpan.webp" alt="" loading="lazy"><figcaption><b>Claude</b>മേശപ്പുറത്തെ AI. ശാന്തം, പക്ഷേ വിട്ടുകൊടുക്കില്ല.</figcaption></figure>
+    <figure><img src="assets/claude_deadpan.webp" alt="" loading="lazy"><figcaption><b>ബിട്ടു</b>മേശപ്പുറത്തെ robot. ശാന്തം, പക്ഷേ വിട്ടുകൊടുക്കില്ല.</figcaption></figure>
     <div class="lines">
       <p class="sj"><b>Sanju</b>ഈ PromptMallu എന്താണ് സംഭവം? ഒറ്റ വരിയിൽ പറ.</p>
-      <p class="cl"><b>Claude</b>AI കൊണ്ട് സാധാരണക്കാർക്ക് എന്തൊക്കെ ചെയ്യാം എന്ന് മലയാളത്തിൽ ചെയ്തുകാണിക്കുന്ന ചാനൽ.</p>
+      <p class="cl"><b>ബിട്ടു</b>AI കൊണ്ട് സാധാരണക്കാർക്ക് എന്തൊക്കെ ചെയ്യാം എന്ന് മലയാളത്തിൽ ചെയ്തുകാണിക്കുന്ന ചാനൽ.</p>
       <p class="sj"><b>Sanju</b>Coding അറിയാത്ത എനിക്കും പറ്റുമോ?</p>
-      <p class="cl"><b>Claude</b>നിന്നെ കണ്ടിട്ടാണ് തുടങ്ങിയത്. നിനക്ക് മനസ്സിലായാൽ എല്ലാവർക്കും മനസ്സിലാകും.</p>
+      <p class="cl"><b>ബിട്ടു</b>നിന്നെ കണ്ടിട്ടാണ് തുടങ്ങിയത്. നിനക്ക് മനസ്സിലായാൽ എല്ലാവർക്കും മനസ്സിലാകും.</p>
     </div>
     <figure><img src="assets/sanju_worried.webp" alt="" loading="lazy"><figcaption><b>Sanju</b>നമ്മളിൽ ഒരാൾ. എല്ലാം പെട്ടെന്ന് വേണം, പകുതിയേ കേൾക്കൂ.</figcaption></figure>
   </div>
@@ -92,10 +107,14 @@
   <h2>AI era-യിൽ പിന്നിലാവരുത്.</h2>
   <div class="acts" id="footActs"></div>
   <small>ഈ website-ഉം ഇതിലെ 3D characters-ഉം Claude ഉപയോഗിച്ച് ഉണ്ടാക്കിയതാണ്. <a href="guides/website.html">നിങ്ങൾക്കും ഒരു website ഉണ്ടാക്കാം</a>. PromptMallu ഒരു സ്വതന്ത്ര ചാനലാണ്. Claude, ChatGPT, Gemini തുടങ്ങിയ പേരുകൾ അതത് കമ്പനികളുടേതാണ്.</small>
+  <nav class="fnav" aria-label="താഴത്തെ menu"><a href="#videos">Videos</a><a href="#prompts">Prompts</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
+  <p class="copyr">© 2026 PromptMallu</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:24px">വീഡിയോകളും prompts-ഉം കാണാൻ browser-ൽ JavaScript on ആക്കുക.</p></noscript>
+<script src="icons.js"></script>
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

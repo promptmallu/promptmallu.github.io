@@ -4,6 +4,7 @@
 const LINKS = {
   instagram: "https://www.instagram.com/promptmallu/",
   youtube:   "https://www.youtube.com/@PromptMallu",
+  facebook:  "",   /* Facebook page ഉണ്ടെങ്കിൽ link ഇവിടെ ഇടുക, button തനിയെ വരും */
   email:     "promptmallu@gmail.com",
   site:      "https://promptmallu.github.io/"
 };
@@ -78,7 +79,7 @@ const VIDEOS = [
     link: "https://www.instagram.com/promptmallu/reel/DgeEWCah3bh/" },
 
   { title: "ജോലി രാജി വെച്ച് മാസം 5 lakh?",
-    learn: "Sanju-വിന്റെ AI business plan-ന് Claude-ന്റെ reality check.",
+    learn: "Sanju-വിന്റെ AI business plan-ന് ബിട്ടുവിന്റെ reality check.",
     topic: "fun", tools: [], pose: "sanju_happy",
     link: "https://www.instagram.com/promptmallu/reel/DgcdP0PhSkT/" },
 
@@ -103,7 +104,7 @@ const VIDEOS = [
     link: "https://www.instagram.com/promptmallu/reel/DgNN6YMAVCE/", prompt: "pomodoro", guide: "guides/pdf/mac-app.pdf" },
 
   { title: "AI agent വന്നാൽ നമുക്ക് trip പോകാമോ?",
-    learn: "Chatbot-ഉം AI agent-ഉം തമ്മിലുള്ള വ്യത്യാസം, Sanju-വിനും Claude-നും ഒപ്പം ചിരിച്ചുകൊണ്ട് മനസ്സിലാക്കാം.",
+    learn: "Chatbot-ഉം AI agent-ഉം തമ്മിലുള്ള വ്യത്യാസം, Sanju-വിനും ബിട്ടുവിനും ഒപ്പം ചിരിച്ചുകൊണ്ട് മനസ്സിലാക്കാം.",
     topic: "news", tools: ["ChatGPT"], pose: "sanju_thinking",
     link: "https://www.instagram.com/promptmallu/reel/DgKiuE2onpf/" },
 
@@ -132,7 +133,7 @@ const VIDEOS = [
     topic: "fun", tools: [], pose: "claude_deadpan",
     link: "https://www.instagram.com/promptmallu/reel/Df7IkbOSkZO/" },
 
-  { title: "Claude, എനിക്കൊരു ജോലി വേണം!",
+  { title: "ബിട്ടു, എനിക്കൊരു ജോലി വേണം!",
     learn: "ജോലി കിട്ടാൻ AI-യോട് സഹായം ചോദിച്ചപ്പോൾ കിട്ടിയ മറുപടി.",
     topic: "fun", tools: [], pose: "claude_shocked",
     link: "https://www.instagram.com/promptmallu/reel/Df4mlkAymXT/" },
@@ -304,9 +305,9 @@ const GUIDES = [
     link: "guides/pdf/nano-banana-3.pdf", pose: "claude_shocked", topic: "news", pages: 2 }
 ];
 
-/* Hero-യിലെ Claude-ൽ click ചെയ്യുമ്പോൾ പറയുന്നത് */
+/* Hero-യിലെ ബിട്ടുവിനെ click ചെയ്യുമ്പോൾ പറയുന്നത്. ബിട്ടു = robot-ന്റെ പേര്; Claude = ശരിക്കുള്ള AI tool */
 const CLAUDE_SAYS = [
-  "ഈ website ഞാൻ ഉണ്ടാക്കിയതാണ്. Sanju ചായ കുടിച്ചു.",
+  "ഞാൻ ബിട്ടു. ഈ website ഞാൻ ഉണ്ടാക്കിയതാണ്. Sanju ചായ കുടിച്ചു.",
   "Mouse അനക്കി നോക്ക്. ഞാൻ കാണുന്നുണ്ട്.",
   "Coding അറിയണ്ട. എന്താ വേണ്ടതെന്ന് അറിഞ്ഞാൽ മതി.",
   "താഴെ prompts ഉണ്ട്. Copy ചെയ്തോ, ഞാൻ ആരോടും പറയില്ല.",
