@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>നിങ്ങളുടെ laptop-ൽ ഏത് AI ഓടും? | PromptMallu</title>
+<meta name="description" content="llmfit, Ollama എന്നിവ വെച്ച് laptop-ൽ free ആയി, internet ഇല്ലാതെ AI ഉപയോഗിക്കാം. മലയാളത്തിൽ step by step.">
+<link rel="canonical" href="https://promptmallu.github.io/guides/laptop-ai.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PromptMallu">
+<meta property="og:url" content="https://promptmallu.github.io/guides/laptop-ai.html">
+<meta property="og:title" content="നിങ്ങളുടെ laptop-ൽ ഏത് AI ഓടും? | PromptMallu">
+<meta property="og:description" content="llmfit, Ollama എന്നിവ വെച്ച് laptop-ൽ free ആയി, internet ഇല്ലാതെ AI ഉപയോഗിക്കാം. മലയാളത്തിൽ step by step.">
+<meta property="og:image" content="https://promptmallu.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f14"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../style.css"></head>
+<body class="page">
+<header><div class="wrap"><a href="../index.html">PromptMallu website-ലേക്ക് തിരികെ</a>
+<h1>നിങ്ങളുടെ <span class="nb">laptop-ൽ</span> ഏത് AI ഓടും?</h1><p>പറ്റിയ free model കണ്ടുപിടിച്ച് install ചെയ്യാം, internet ഇല്ലാതെ ഉപയോഗിക്കാം. Windows-നും Mac-നും.</p></div></header>
+<main>
+<h2>ആദ്യം laptop നോക്കാം</h2>
+<div class="tw"><table>
+<tr><th></th><th>Windows</th><th>Mac</th></tr>
+<tr><td><b>RAM</b></td><td>Settings, System, About</td><td>Apple menu, About This Mac</td></tr>
+<tr><td><b>വേണ്ട version</b></td><td>Windows 10 (22H2) അല്ലെങ്കിൽ 11</td><td>macOS 14 അല്ലെങ്കിൽ പുതിയത്</td></tr></table></div>
+<ul><li><b>8 GB RAM:</b> ചെറിയ models മാത്രം. മറ്റ് apps അടച്ചിടുക.</li><li><b>16 GB RAM:</b> Qwen 3.5 9B (ഏകദേശം 6.6 GB), Gemma 4 E4B (ഏകദേശം 9.6 GB).</li><li><b>32 GB-ഉം മുകളിലും:</b> കുറച്ചുകൂടി വലിയ models.</li></ul>
+<p>കുറഞ്ഞത് 15 GB free space വേണം.</p>
+<h2>Install ചെയ്യാം</h2>
+<ol class="steps">
+<li><h3>Terminal തുറക്കുക</h3><p>Windows: Start അമർത്തി <b>PowerShell</b>. Mac: Cmd + Space അമർത്തി <b>Terminal</b>.</p></li>
+<li><h3>llmfit install ചെയ്യുക</h3><p>നിങ്ങളുടെ laptop-ൽ ഏത് model ഓടും എന്ന് പറഞ്ഞുതരുന്ന free tool ആണിത്.</p><p>Windows:</p><pre class="cmd">winget install --exact --id AlexsJones.llmfit</pre><p>Mac (Homebrew ഉണ്ടെങ്കിൽ):</p><pre class="cmd">brew install AlexsJones/llmfit/llmfit</pre><p>കഴിഞ്ഞാൽ Terminal അടച്ച് വീണ്ടും തുറക്കുക.</p></li>
+<li><h3>പറ്റിയ model കണ്ടുപിടിക്കുക</h3><pre class="cmd">llmfit recommend</pre><p><b>Perfect</b> അല്ലെങ്കിൽ <b>Good</b> എന്ന് കാണിക്കുന്നത് എടുക്കുക. ഇത് ഒരു estimate ആണ്, യഥാർത്ഥ speed കുറച്ച് മാറാം.</p></li>
+<li><h3>Ollama install ചെയ്യുക</h3><p><a href="https://ollama.com/download">ollama.com/download</a>-ൽ നിന്ന് മാത്രം download ചെയ്യുക. Install ആയോ എന്ന് നോക്കാൻ:</p><pre class="cmd">ollama --version</pre></li>
+<li><h3>Chat തുടങ്ങുക</h3><pre class="cmd">ollama run qwen3.5:9b</pre><p>ആദ്യ തവണ download ആകും. <b>&gt;&gt;&gt;</b> കണ്ടാൽ ചോദ്യം type ചെയ്യാം. പുറത്ത് കടക്കാൻ <b>/bye</b>.</p></li>
+<li><h3>Wi-Fi off ആക്കി നോക്കുക</h3><p>അതേ command വീണ്ടും run ചെയ്ത് ഒരു ചോദ്യം ചോദിക്കുക. ഉത്തരം വന്നാൽ AI ഓടുന്നത് നിങ്ങളുടെ laptop-ൽ തന്നെയാണ്.</p></li>
+</ol>
+<h2>ഏത് പണി ആർക്ക്?</h2>
+<p><b>Laptop-ലെ AI-ക്ക്:</b> salary slip, bank statement, contract പോലെ പുറത്ത് പോകാൻ പാടില്ലാത്തവ.</p>
+<p><b>Claude പോലുള്ള cloud AI-ക്ക്:</b> വലിയ report, നല്ല മലയാളം എഴുത്ത്, കട്ടിയുള്ള പണികൾ. Private ആണെങ്കിൽ ആദ്യം പേരും നമ്പറും മാറ്റുക. <a href="../index.html#p-hide-names">അതിനുള്ള prompt ഇവിടെയുണ്ട്</a>.</p>
+<div class="note">ചെറിയ model-ന് വലിയ AI-യുടെ അത്ര കഴിവില്ല, തെറ്റുകൾ വരാം. മലയാളത്തേക്കാൾ നല്ല ഉത്തരം English-ൽ ചോദിച്ചാൽ കിട്ടും.</div>
+<h2>പ്രശ്നം വന്നാൽ</h2>
+<div class="tw"><table>
+<tr><th>കാണുന്നത്</th><th>ചെയ്യേണ്ടത്</th></tr>
+<tr><td>"not recognized" / "command not found"</td><td>Terminal അടച്ച് വീണ്ടും തുറക്കുക. മാറിയില്ലെങ്കിൽ restart ചെയ്യുക.</td></tr>
+<tr><td>വളരെ പതുക്കെ</td><td>Model വലുതാണ്. Chrome പോലുള്ള apps അടയ്ക്കുക, അല്ലെങ്കിൽ ചെറിയ model എടുക്കുക.</td></tr>
+<tr><td>Storage നിറഞ്ഞു</td><td><b>ollama list</b> നോക്കി, വേണ്ടാത്തത് <b>ollama rm</b> എന്നതിനൊപ്പം പേര് കൊടുത്ത് കളയുക.</td></tr></table></div>
+<p>വിവരങ്ങൾ ഡിസംബർ 2026-ലേത്. Sources: <a href="https://github.com/AlexsJones/llmfit">llmfit</a>, <a href="https://docs.ollama.com/windows">Ollama Windows</a>, <a href="https://docs.ollama.com/macos">Ollama Mac</a></p>
+<p style="margin-top:34px"><a class="btn hot" id="share" href="https://wa.me/">WhatsApp-ൽ അയക്കാം</a></p>
+<p>പുതിയ guides അറിയാൻ: <a href="https://www.instagram.com/promptmallu/">Instagram-ൽ @promptmallu</a></p>
+</main>
+<script>document.getElementById("share").href="https://wa.me/?text="+encodeURIComponent("Laptop-ൽ internet ഇല്ലാതെ AI (PromptMallu guide)\n"+location.href.split(/[?#]/)[0])</script></body></html>
