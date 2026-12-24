@@ -21,7 +21,7 @@ const VIDEOS = [
   { title: "ഒറ്റ message-ൽ 3D പരസ്യം, camera വേണ്ട!",
     learn: "Claude-നോട് തുടക്കം, നടുക്ക്, highlight എന്നീ 3 കാര്യം പറഞ്ഞ് നിങ്ങളുടെ product-ന് ഒരു 3D വീഡിയോ ഉണ്ടാക്കാം.",
     topic: "build", tools: ["Claude", "Blender"], pose: "sanju_shocked",
-    link: "https://www.instagram.com/promptmallu/reel/DhVUUZisCCU/" },
+    link: "https://www.instagram.com/promptmallu/reel/DhVUUZisCCU/", prompt: "3d-ad" },
 
   { title: "Blender അറിയില്ല, എന്നിട്ടും ഞങ്ങൾ 3D ആയി!",
     learn: "Claude-നോട് സംസാരിച്ച് ഒരു 3D character ഉണ്ടാക്കിയ കഥ. Graphics card ഇല്ലാത്ത PC-യിലും പറ്റും.",
@@ -150,6 +150,19 @@ const VIDEOS = [
 ];
 
 const PROMPTS = [
+  { id: "3d-ad", name: "Product-ന് ഒരു 3D പരസ്യ വീഡിയോ", use: "Claude-ൽ, Settings-ലെ Code execution and file creation on ആക്കിയ ശേഷം. ഇത് ബർഗറിന്റെ ഉദാഹരണമാണ്, [ ] ഉള്ളിടത്ത് നിങ്ങളുടേത് എഴുതുക. മുഴുവൻ വീഡിയോ വരാൻ സമയമെടുക്കും, limit-ഉം കൂടുതൽ ചെലവാകും.",
+    text: `എന്റെ business-ന് ഒരു 3D പരസ്യ വീഡിയോ വേണം: [ബർഗർ കട]. Blender (Python bpy) ഉപയോഗിച്ച് ശരിക്കുള്ള 3D ആയി ഉണ്ടാക്കി MP4 ആയി തരണം. Vertical 9:16, [10 സെക്കൻഡ്].
+
+തുടക്കം: [താഴെ ഒരു ബൺ മാത്രം, മരപ്പലകയിൽ].
+
+നടുക്ക്: [ഇല, പാറ്റി, ചീസ്, തക്കാളി, സവാള, മുകളിലെ ബൺ എന്നിവ ഈ order-ൽ മുകളിൽ നിന്ന് ഓരോന്നായി വീഴണം].
+
+Highlight: [ചീസ് ഉരുകി വശങ്ങളിലൂടെ ഒലിക്കണം. അപ്പോൾ camera അടുത്തേക്ക് വരണം].
+
+പശ്ചാത്തലം: [ചുവപ്പ്, studio light]. അവസാനം [മുഴുവൻ ബർഗറും] ഒരു സെക്കൻഡ് അനങ്ങാതെ കാണണം.
+
+ആദ്യം 3–4 നിശ്ചല ചിത്രങ്ങൾ മാത്രം കാണിക്കൂ. ഞാൻ ok പറഞ്ഞിട്ട് മുഴുവൻ വീഡിയോ render ചെയ്താൽ മതി.` },
+
   { id: "salary", name: "Salary എവിടെ പോകുന്നു എന്ന് അറിയാൻ", use: "Claude-ൽ, salary വരുന്ന ദിവസം ഒരു പുതിയ chat-ൽ. ആ മാസം മുഴുവൻ അതേ chat ഉപയോഗിക്കുക. ഇത് financial advice അല്ല.", guide: "guides/pdf/salary-planner.pdf",
     text: `ഈ മാസം നീ എന്റെ Salary Planner ആയി പ്രവർത്തിക്കണം.
 
