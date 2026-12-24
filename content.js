@@ -18,6 +18,11 @@ const LINKS = {
    prompt / guide : ഉണ്ടെങ്കിൽ മാത്രം. prompt = താഴെയുള്ള PROMPTS-ലെ id.
    until : ഈ ദിവസം കഴിഞ്ഞാൽ card തനിയെ മറയും. ഉദാ: "2026-12-31" */
 const VIDEOS = [
+  { title: "ഒറ്റ message-ൽ 3D പരസ്യം, camera വേണ്ട!",
+    learn: "Claude-നോട് തുടക്കം, നടുക്ക്, highlight എന്നീ 3 കാര്യം പറഞ്ഞ് നിങ്ങളുടെ product-ന് ഒരു 3D വീഡിയോ ഉണ്ടാക്കാം.",
+    topic: "build", tools: ["Claude", "Blender"], pose: "sanju_shocked",
+    link: "https://www.instagram.com/promptmallu/reel/DhVUUZisCCU/" },
+
   { title: "Blender അറിയില്ല, എന്നിട്ടും ഞങ്ങൾ 3D ആയി!",
     learn: "Claude-നോട് സംസാരിച്ച് ഒരു 3D character ഉണ്ടാക്കിയ കഥ. Graphics card ഇല്ലാത്ത PC-യിലും പറ്റും.",
     topic: "build", tools: ["Claude", "Blender"], pose: "sanju_happy",
